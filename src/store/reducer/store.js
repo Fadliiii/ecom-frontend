@@ -3,6 +3,7 @@ import { productReducer } from "./ProductReducer";
 import { errorReducer } from "./ErrorReducer";
 import { cartReducer } from "./cartReducer";
 import { authReducer } from "./authReducer";
+import { paymentMethodReducer } from "./paymentMethodReduce";
 
 const cartItems = localStorage.getItem("cartItems")
 ? JSON.parse(localStorage.getItem("cartItems"))
@@ -24,6 +25,7 @@ export const store = configureStore({
           errors : errorReducer,
           carts: cartReducer,
           auth: authReducer,
+          payment:paymentMethodReducer,
     },
         preloadedState:intialState,
 });

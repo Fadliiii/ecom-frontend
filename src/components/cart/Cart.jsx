@@ -61,7 +61,7 @@ const Cart = ()=>{
                 <p className="text-slate-500">
                     Taxes and shipping calculated at checkout
                 </p>
-                <Link className="w-full flex justify-end" to="checkout">
+                <Link className="w-full flex justify-end" to="/checkout">
                     <button
                     onClick={()=>({})}
                     className="font-semibold w-[300px] py-2 px-4 rounded-sm bg-custom-blue flex items-center text-white justify-center gap-2 hover:text-gray-300 transition duration-500">

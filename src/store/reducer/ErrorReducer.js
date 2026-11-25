@@ -2,7 +2,8 @@ const initialState = {
     isLoading:false,
     errorMessage: null,
     categoryLoader:false,
-    categoryError:false
+    categoryError:false,
+    btnLoader:false,
 };
 
 export const errorReducer = (state = initialState,action) =>{
@@ -18,13 +19,18 @@ export const errorReducer = (state = initialState,action) =>{
             return{
               ...state,
               isLoading:false,
-              errorMessage:null,  
+              errorMessage:null,
+              btnLoader:false,
+              categoryError:null,
+              categoryLoader:false,  
             };
         case "IS_ERROR":
             return{
                 ...state,
                 isLoading:false,
                 errorMessage: action.payload,
+                btnLoader:false,
+                categoryLoader:false
             };
 
         case "CATEGORY_SUCCESS":
@@ -39,7 +45,13 @@ export const errorReducer = (state = initialState,action) =>{
                 categoryLoader:true,
                 categoryError:null
             };
-
+        case "BUTTON_LOADER":
+            return{
+                ...state,
+                btnLoader:true,
+                errorMessage:null,
+                categoryError:null,
+            }
         default:
             return state;
     }

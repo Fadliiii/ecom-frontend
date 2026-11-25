@@ -11,6 +11,7 @@ import Cart from './components/cart/Cart';
 import LogIn from './components/auth/Login';
 import PrivateRouter from './components/PrivateRouter';
 import Register from './components/auth/Register';
+import Checkout from './components/checkout/Checkout';
 function App() {
 
   return (
@@ -24,10 +25,15 @@ function App() {
         <Route path='/contact' element={<Contact/>}></Route>
         <Route path='/cart' element={<Cart/>}></Route>
       
-        <Route path='/' element={<PrivateRouter publicPage />}>
+        <Route path='/' element={<PrivateRouter />}>
+           <Route path='/checkout' element={<Checkout />}/>
+        </Route> 
+       
+        <Route path='/' element={<PrivateRouter publicPage/>}>
             <Route path='/login' element={<LogIn/>}/>
             <Route path='/register' element={<Register/>}/>
         </Route>
+
         </Routes>
     </Router>
     <Toaster position='bottom-center'/>

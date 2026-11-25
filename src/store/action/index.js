@@ -160,3 +160,74 @@ export const logOut = (navigate) => async (dispatch) => {
         navigate("/login");
     }
 }
+
+export const addUpdateUserAddress=
+ (sendData,toast,addressId,setOpenAddressModal) => async(dispatch,getState)=>{
+     const { user } = getState().auth;
+    dispatch({type:"BUTTON_LOADER"});
+    try{
+        if(addressId){
+        const { data } = await api.put(`/addresses/${addressId}`,sendData);
+        }else{
+         const { data } = await api.post("/addresses",sendData);
+        }
+        dispatch(getUserAddreses());
+        toast.success("Address save sucessfully");
+        dispatch({type:"IS_SUCCESS"});
+    }catch(error){
+        toast.error(error?.response?.data?.message || "Internal Server Eror");
+        dispatch({type:"IS_ERROR",payload:null});
+    }finally{
+        setOpenAddressModal(false);
+    }
+}
+
+export const getUserAddreses = () => async (dispatch,getState) =>{ 
+
+    try{
+        dispatch({type: "IS_FETCHING"});
+        // change to users/addresses
+        const { data } = await api.get(`/addresses`);
+        dispatch({type:"USER_ADDRESS",payload:data});
+        dispatch({type: "IS_SUCCESS"});
+    }catch(error){
+        console.log(error);
+        dispatch({
+            type: "IS_ERROR",
+            payload: error?.response?.data?.message || "Failed to fetch user's addresses", 
+        });
+    }
+};
+
+export const selectUserCheckoutAddress = (address)=>{
+    return{
+        type:"SELECT_CHECKOUT_ADDRES",
+        payload: address,
+    }
+}
+
+export const deeleteUserAddress=
+ (toast,addressId,setOpenDeleteModal) => async(dispatch,getState)=>{
+    try{
+        dispatch({type:"BUTTON_LOADER"});
+        await api.delete(`addresses/${addressId}`);
+
+        dispatch(getUserAddreses());
+        toast.success("Address deleted sucessfully");
+        dispatch({type:"IS_SUCCESS"});
+        dispatch(clearCheckOutAddress());
+    }catch(error){
+        dispatch({
+       type:"IS_ERROR",
+       payload: error?.response?.data?.message || "Some Error Occured",
+    });
+}finally{
+        setOpenDeleteModal(false);
+    }
+}
+
+export const clearCheckOutAddress = () =>{
+    return{
+        type:"REMOVE_CHECKOUT_ADDRESS",
+    }
+}
