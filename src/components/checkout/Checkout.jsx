@@ -6,12 +6,13 @@ import { getUserAddreses } from '../../store/action';
 import toast from 'react-hot-toast';
 import Skeleton from '../shared/Skeleton';
 import ErrorPage from '../shared/ErrorPage';
+import PaymentMethod from './PaymentMethod';
 
 function Checkout() {
 
   const { isLoading, errorMessage }= useSelector((state)=>state.errors);
   const { address, selectedUserCheckoutAddress }= useSelector((state)=>state.auth);
-
+ const { paymentMethod } = useSelector((state) => state.payment);
   const dispatch = useDispatch();
   const [activeStep,setActiveStep]= useState(0);
   const steps = [
@@ -39,7 +40,7 @@ function Checkout() {
     }
     setActiveStep((preveStep)=>preveStep+1)
   }
-  const paymentMethod= false;
+
   return (
     <div className='py-14 min-h-[calc(100vh-100px)]'>
       <Stepper activeStep={activeStep} alternativeLabel>
@@ -58,6 +59,8 @@ function Checkout() {
     ):(
       <div className='mt-5'>
        {activeStep ===0 && <AddressInfo address={address}/>} 
+       {activeStep ===1 && <PaymentMethod />} 
+
     </div>
     )}
     
